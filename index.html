@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- HTTPS Enforcement meta tag for strict transport security -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    
+    <title>Vertical Memories™ | Premium Photography & Event Management</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Italian Luxury Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Playfair+Display:ital,wght@0,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Disable Text & Image Selection via CSS for extra security */
+        body {
+            -webkit-user-select: none; /* Safari */
+            -ms-user-select: none; /* IE 10 and IE 11 */
+            user-select: none; /* Standard syntax */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Soft Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            animation: float 10s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .orb-1 {
+            width: 450px;
+            height: 450px;
+            background: #ff3385;
+            top: -100px;
+            left: -100px;
+        }
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: #fcd34d;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(40px) rotate(10deg); }
+        }
+
+        /* Navbar Header */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        /* --- STYLISH ROUND LOGO WITH ACTUAL IMAGE --- */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .round-logo {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 51, 133, 0.25);
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            flex-shrink: 0;
+            padding: 4px;
+        }
+
+        /* Rotating Animated Neon Ring */
+        .round-logo::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff3385, #38bdf8, #f59e0b, #ff3385);
+            animation: spin 4s linear infinite;
+            z-index: 0;
+        }
+
+        .round-logo::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            background: #ffffff;
+            z-index: 1;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-glass {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Actual Image Logo Style */
+        .actual-logo-img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+            pointer-events: none; /* Disables dragging logo */
+        }
+
+        .logo-wrapper:hover .round-logo {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 0 25px rgba(255, 51, 133, 0.5);
+        }
+
+        /* Big Italian Style Typography */
+        .logo-text-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-title {
+            font-family: 'Cinzel', 'Playfair Display', serif;
+            font-size: 1.85rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #0f172a 20%, #ff3385 70%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            line-height: 1;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .brand-title sup {
+            font-size: 0.75rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff3385, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            vertical-align: super;
+            margin-left: 2px;
+        }
+
+        .brand-subtext {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-top: 3px;
+            transition: all 0.4s ease;
+        }
+
+        /* Letter Animation & Glow on Hover */
+        .logo-wrapper:hover .brand-title {
+            letter-spacing: 3px;
+            filter: drop-shadow(0 2px 10px rgba(255, 51, 133, 0.4));
+        }
+
+        .logo-wrapper:hover .brand-subtext {
+            color: #ff3385;
+            letter-spacing: 5px;
+        }
+
+        /* Nav Links */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #334155;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff3385;
+        }
+
+        .book-btn {
+            background: #ff3385;
+            color: #ffffff !important;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 15px rgba(255, 51, 133, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover {
+            background: #e02471;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 51, 133, 0.5);
+        }
+
+        /* Sections */
+        section {
+            padding: 110px 8% 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h4 {
+            color: #ff3385;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-title h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            font-family: 'Cinzel', serif;
+            color: #0f172a;
+        }
+
+        .section-title h2 span {
+            color: #ff3385;
+        }
+
+        /* Hero Banner */
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #fff7f2;
+            padding-top: 140px;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            font-family: 'Cinzel', serif;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #ff3385, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #475569;
+            max-width: 680px;
+            margin: 0 auto 35px;
+            font-weight: 400;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transition: 0.4s;
+            pointer-events: none;
+        }
+
+        .about-img img:hover {
+            transform: scale(1.02);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .about-text p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        /* Services Grid */
+        .services-section {
+            background: #fafafb;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 51, 133, 0.3);
+            box-shadow: 0 15px 35px rgba(255, 51, 133, 0.12);
+        }
+
+        .glass-card img.gif-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            pointer-events: none;
+        }
+
+        .glass-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .glass-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 260px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 60px 8% 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: #ff3385;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 51, 133, 0.4);
+        }
+
+        .copyright-bar {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .copyright-bar span {
+            color: #ff3385;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.4rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .brand-title { font-size: 1.4rem; }
+            .brand-subtext { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Navigation Header -->
+    <nav>
+        <a href="#home" class="logo-wrapper">
+            <div class="round-logo">
+                <div class="logo-glass"></div>
+                <img src="logo.jpg.jpg" alt="Vertical Memories Logo" class="actual-logo-img">
+            </div>
+
+            <div class="logo-text-box">
+                <div class="brand-title">VERTICAL<sup>TM</sup></div>
+                <div class="brand-subtext">MEMORIES</div>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Portfolio</a></li>
+            <li><a href="#contact" class="book-btn">Book Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Capturing Moments <br> <span>Creating Elegance</span></h1>
+            <p>Experience world-class luxury photography, wedding videography, and 4K aerial cinematic services with Vertical Memories™.</p>
+            <a href="#contact" class="book-btn" style="padding: 16px 36px; font-size: 1rem;">Explore Our Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title">
+            <h4>Who We Are</h4>
+            <h2>Commitment To <span>Excellence</span></h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" alt="Camera Shoot">
+            </div>
+            <div class="about-text">
+                <h3>Vertical Memories™ - Luxury Photography Studio</h3>
+                <p>We are a premier team of professional photographers, storytellers, and cinematographers. Equipped with full-frame cameras, custom studio lights, and aerial drone rigs, we bring your visions to life with Italian elegance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="section-title">
+            <h4>What We Do</h4>
+            <h2>Our Premium <span>Services</span></h2>
+        </div>
+        <div class="services-grid">
+            <div class="glass-card">
+                <img src="https://media.giphy.com/media/l41K3tzVl3y5K/giphy.gif" class="gif-icon" alt="Wedding GIF">
+                <h3>Wedding Shoot</h3>
+                <p>Grand candid wedding coverage & pre-wedding cinematic films.</p>
+            </div>
+            <div class="glass-card">
+                <img src="https://media.giphy.com/media/26fpp2I3dD4i6MvM4/giphy.gif" class="gif-icon" alt="Birthday GIF">
+                <h3>Birthday Events</h3>
+                <p>Vibrant & memorable birthday event setups and videography.</p>
+            </div>
+            <div class="glass-card">
+                <img src="https://media.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif" class="gif-icon" alt="Camera GIF">
+                <h3>Candid Photography</h3>
+                <p>High-end portrait shoots and creative outdoor sessions.</p>
+            </div>
+            <div class="glass-card">
+                <img src="https://media.giphy.com/media/3oD3YQde71G3Qd25q0/giphy.gif" class="gif-icon" alt="Drone GIF">
+                <h3>4K Drone Videography</h3>
+                <p>Ultra-HD aerial shots and cinematic event venue coverage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section id="gallery">
+        <div class="section-title">
+            <h4>Portfolio</h4>
+            <h2>Featured <span>Shots</span></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Wedding">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Event">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=600&q=80" alt="Drone Shoot">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-top">
+            <div>
+                <a href="#home" class="logo-wrapper" style="margin-bottom: 15px;">
+                    <div class="round-logo">
+                        <div class="logo-glass"></div>
+                        <img src="logo.jpg.jpg" alt="Vertical Memories Logo" class="actual-logo-img">
+                    </div>
+                    <div class="logo-text-box">
+                        <div class="brand-title" style="background: linear-gradient(135deg, #ffffff 20%, #ff3385 70%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">VERTICAL<sup>TM</sup></div>
+                        <div class="brand-subtext" style="color: #cbd5e1;">MEMORIES</div>
+                    </div>
+                </a>
+                <p style="color:#94a3b8; max-width:400px; margin-top: 10px;">Need help with professional photography or event coverage? Let's talk!</p>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://wa.me/919876543210?text=Hi%20Vertical%20Memories,%20I%20want%20to%20enquire%20about%20event%20booking" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                <a href="mailto:verticalmemories@gmail.com" class="social-btn"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+
+        <div class="copyright-bar">
+            <p>© 2026 <strong>Vertical Memories™</strong>. All Rights Reserved.</p>
+            <p style="margin-top: 5px; font-size: 0.85rem;">Website Managed by <span>krishcrew</span></p>
+        </div>
+    </footer>
+
+    <!-- Security Script to Disable Right-Click & Inspect Shortcuts -->
+    <script>
+        // 1. Disable Right Click (Context Menu)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('Right-click is disabled on this website!');
+        });
+
+        // 2. Disable Keyboard Shortcuts for Inspect Element & View Source
+        document.addEventListener('keydown', function(e) {
+            // F12 Key
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Ctrl + Shift + I (Inspect)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Ctrl + Shift + J (Console)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Ctrl + U (View Source Code)
+            if (e.ctrlKey && e.keyCode === 85) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Ctrl + Shift + C (Element Inspector)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // 3. Extra Protection: Disable Text Selection & Image Dragging via JS
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>

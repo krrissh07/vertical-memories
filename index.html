@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
+   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-5CXFX2N7');</script>
 <!-- End Google Tag Manager -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
@@ -31,6 +32,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             -webkit-user-select: none; /* Safari */
             -ms-user-select: none; /* IE 10 and IE 11 */
             user-select: none; /* Standard syntax */
+            background: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
         * {
@@ -39,13 +44,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', sans-serif;
             scroll-behavior: smooth;
-        }
-
-        body {
-            background: #ffffff;
-            color: #1e293b;
-            overflow-x: hidden;
-            line-height: 1.6;
         }
 
         /* Ambient Soft Orbs */
@@ -506,7 +504,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false;"> <!-- Right-Click Disable Attribute -->
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5CXFX2N7"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <!-- Ambient Orbs -->
     <div class="orb orb-1"></div>
@@ -640,53 +643,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </footer>
 
-    <!-- Security Script to Disable Right-Click & Inspect Shortcuts -->
+    <!-- Enhanced Protection Script -->
     <script>
-        // 1. Disable Right Click (Context Menu)
+        // 1. Disable Right Click (Without annoying alert box)
         document.addEventListener('contextmenu', function(e) {
             e.preventDefault();
-            alert('Right-click is disabled on this website!');
         });
 
-        // 2. Disable Keyboard Shortcuts for Inspect Element & View Source
+        // 2. Disable Keyboard Shortcuts (Inspect Element, View Source, DevTools)
         document.addEventListener('keydown', function(e) {
-            // F12 Key
-            if (e.keyCode === 123) {
-                e.preventDefault();
-                return false;
-            }
-
-            // Ctrl + Shift + I (Inspect)
-            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
-                e.preventDefault();
-                return false;
-            }
-
-            // Ctrl + Shift + J (Console)
-            if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
-                e.preventDefault();
-                return false;
-            }
-
-            // Ctrl + U (View Source Code)
-            if (e.ctrlKey && e.keyCode === 85) {
-                e.preventDefault();
-                return false;
-            }
-
-            // Ctrl + Shift + C (Element Inspector)
-            if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
+            if (
+                e.keyCode === 123 || // F12
+                (e.ctrlKey && e.shiftKey && e.keyCode === 73) || // Ctrl+Shift+I
+                (e.ctrlKey && e.shiftKey && e.keyCode === 74) || // Ctrl+Shift+J
+                (e.ctrlKey && e.shiftKey && e.keyCode === 67) || // Ctrl+Shift+C
+                (e.ctrlKey && e.keyCode === 85) // Ctrl+U
+            ) {
                 e.preventDefault();
                 return false;
             }
         });
 
-        // 3. Extra Protection: Disable Text Selection & Image Dragging via JS
-        document.addEventListener('selectstart', function(e) {
+        // 3. Disable Dragging & Text Selection
+        document.addEventListener('dragstart', function(e) {
             e.preventDefault();
         });
-        
-        document.addEventListener('dragstart', function(e) {
+
+        document.addEventListener('selectstart', function(e) {
             e.preventDefault();
         });
     </script>
